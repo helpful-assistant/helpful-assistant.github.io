@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PwEXF/IIy4vTA9eI2orjyFElR3+ZopXruL/kgQ/h6SE='; style-src 'sha256-Ub52NNYprJUGUNVncozn+H6dsSt+NADGAxgF2jx2XcE='; img-src 'self' data:; connect-src https://ha-count.gokturkgocen-326.workers.dev; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hs7Y00AHuCuS7ut/9jrfjIe8dDqr2pWu5NIjz0LyOuU='; style-src 'sha256-Ub52NNYprJUGUNVncozn+H6dsSt+NADGAxgF2jx2XcE='; img-src 'self' data:; connect-src https://ha-count.gokturkgocen-326.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Helpful Assistant: a free incremental game about building an AI assistant</title>
@@ -38,7 +38,7 @@
 <h3>How long is it?</h3>
 <p>A few hours for the whole game. It saves by itself, and in the first three parts it keeps working for up to two hours while you are away.</p>
 <h3>Is there a real AI in it?</h3>
-<p>No. Every line was written in advance. The apps do not use the network. The website only counts visits, without cookies and without anything that identifies you (<a href="/privacy">details</a>).</p>
+<p>No. Every line was written in advance. The apps do not use the network. The website only counts visits and how far players get, without cookies and without anything that identifies you (<a href="/privacy">details</a>).</p>
 <h3>Was it made with AI?</h3>
 <p>Yes. One person had the idea and made the decisions; an AI coding assistant wrote most of the code and the text. It seemed fitting.</p>
 <h3>Can I play it on a phone?</h3>
@@ -52,6 +52,6 @@
 <div lang="tr"><h2>Türkçe</h2>
 <p>Helpful Assistant, Universal Paperclips sevenler için ücretsiz bir tarayıcı oyunu. Bir yapay zekâ asistanı kuruyorsun: başta cevapları sen yazıyorsun, sonra kendi öğreniyor, sonra izin istemeye başlıyor. İş programı gibi görünür, hesap istemez, reklamı yoktur. Dili sayfanın altından Türkçe yapabilirsin.</p>
 <p><a href="/">Tarayıcıda oyna</a> · <a href="https://apps.apple.com/app/id6850710649">iPhone için App Store’dan indir</a></p></div>
-<script>try{if(location.hash==="#nocount")localStorage.setItem("ha-nocount","1");if(location.origin==="https://helpful-assistant.github.io"&&!localStorage.getItem("ha-nocount")&&performance.getEntriesByType("navigation")[0]?.type!=="reload")fetch("https://ha-count.gokturkgocen-326.workers.dev/hit",{method:"POST",keepalive:true,body:JSON.stringify({p:"/about",r:document.referrer&&new URL(document.referrer).origin,d:Math.min(screen.width,screen.height)<600?"phone":"computer",s:localStorage.getItem("helpful-assistant/1")?1:0})}).catch(()=>{})}catch{}</script>
+<script>try{if(location.hash==="#nocount")localStorage.setItem("ha-nocount","1");if(location.origin==="https://helpful-assistant.github.io"&&!localStorage.getItem("ha-nocount")){const send=o=>fetch("https://ha-count.gokturkgocen-326.workers.dev/hit",{method:"POST",keepalive:true,body:JSON.stringify(o)}).catch(()=>{});if(performance.getEntriesByType("navigation")[0]?.type!=="reload")send({p:"/about",r:document.referrer&&new URL(document.referrer).origin,d:Math.min(screen.width,screen.height)<600?"phone":"computer",s:localStorage.getItem("helpful-assistant/1")?1:0});const stages=["start","2","3","4","end"];addEventListener("ha-reached",e=>{try{const done=JSON.parse(localStorage.getItem("ha-reached")||"[]");for(const m of stages.slice(0,stages.indexOf(e.detail)+1))if(!done.includes(m)){done.push(m);localStorage.setItem("ha-reached",JSON.stringify(done));send({m})}}catch{}})}}catch{}</script>
 </body>
 </html>
